@@ -2,10 +2,9 @@ import sys
 
 from dotenv import load_dotenv
 from anthropic import Anthropic
-from openai import OpenAI
 
 from ingest import load_faq_data, build_index
-from rag_helper import RAGBase
+from metrics import RAGWithMetrics
 
 def create_assistant():
     load_dotenv()
@@ -13,9 +12,9 @@ def create_assistant():
     documents = load_faq_data()
     index = build_index(documents)
 
-    return RAGBase(
+    return RAGWithMetrics(
         index=index,
-        llm_client=Anthropic(),
+        llm_client=Anthropic()
     ) 
 
 if __name__ == "__main__":
