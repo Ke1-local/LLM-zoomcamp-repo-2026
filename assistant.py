@@ -26,7 +26,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         query = sys.argv[1]
 
-    answer = assistant.rag(query)
+    answer, usage = assistant.rag(query)
     print(answer)
 
     save_conversation(assistant.last_call, query, "llm-zoomcamp")

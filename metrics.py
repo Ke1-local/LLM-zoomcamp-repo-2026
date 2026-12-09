@@ -65,5 +65,11 @@ class RAGWithMetrics(RAGBase):
             cost=cost,
         )
     
-        print(call_record)
+        # print(call_record)
+        print(
+            f"[{call_record.model}] "
+            f"{call_record.prompt_tokens} in / {call_record.completion_tokens} out, "
+            f"{call_record.response_time:.2f}s, ${call_record.cost:.6f}"
+        )
+        self.last_call = call_record
         self.last_call = call_record
